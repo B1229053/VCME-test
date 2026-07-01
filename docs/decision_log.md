@@ -11,11 +11,13 @@ The local app will stay responsible for:
 - collecting the user's editing request
 - converting it into VCU-lite `[T; F; M]`
 - showing the structured VCU JSON
-- guiding the user to a free Wan/VACE generator
-- importing the generated MP4 back into the app
+- attempting automated generation through Hugging Face Spaces
+- importing the generated MP4 back into the app when using manual fallback
 - saving the completed demo job record
 
-The actual AI video generation will initially happen outside the app on a free hosted Space.
+The first automated integration will call free hosted Hugging Face Spaces through `gradio_client`. If the free Space is unavailable, the app keeps the manual external import workflow as a fallback.
+
+For video-to-video, the app first attempts the VACE Fast Space. During implementation, that Space accepted API calls but raised an upstream app exception for video gallery input, so VCME now falls back to extracting the first frame and calling Wan2.1 Fast image-to-video. This is good enough for an automated AI video generation demo, but it is not a guaranteed precise local-edit method.
 
 ### Main Path
 

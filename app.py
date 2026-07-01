@@ -161,15 +161,22 @@ with st.sidebar:
         ("video_to_video", "image_to_video", "text_to_video"),
         index=0,
     )
-    backend_options = ("external_ai", "demo_video", "mock", "replicate")
-    default_backend = os.getenv("VCME_DEFAULT_BACKEND", "external_ai")
+    backend_options = ("hf_space", "external_ai", "demo_video", "mock", "replicate")
+    default_backend = os.getenv("VCME_DEFAULT_BACKEND", "hf_space")
     backend_name = st.selectbox(
         "Backend",
         backend_options,
         index=backend_options.index(default_backend) if default_backend in backend_options else 0,
     )
     st.divider()
-    if backend_name == "external_ai":
+    if backend_name == "hf_space":
+        st.caption("Automated free path: call Hugging Face Wan/VACE Spaces directly.")
+        if mode == "video_to_video":
+            st.warning(
+                "Free VACE Spaces can attempt video-conditioned generation, but precise local edits "
+                "like changing one shirt character may still fail without a mask/inpainting model."
+            )
+    elif backend_name == "external_ai":
         st.caption("Main path: prepare VCU-lite, use a free Wan/VACE Space, then import MP4.")
     elif backend_name == "demo_video":
         st.caption("Demo backend creates a real MP4 locally for presentation flow.")

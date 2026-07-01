@@ -24,6 +24,7 @@ The first implementation focuses on a reliable demo workflow: upload media, writ
 - Mock backend for app-flow testing
 - Configurable Replicate backend for real video generation
 - Planned external AI workflow using free Hugging Face Wan/VACE Spaces
+- Automated Hugging Face Space backend for free Wan/VACE generation attempts
 
 See [docs/decision_log.md](docs/decision_log.md) for the current demo strategy and backend decision record.
 
@@ -75,7 +76,20 @@ For the first school demo, the target flow is:
 
 ## External AI Workflow
 
-Use `Backend = external_ai` for the main real-generation path:
+Use `Backend = hf_space` for the automated free generation path:
+
+1. Choose a mode.
+2. Upload source footage if the mode needs it.
+3. Write the prompt.
+4. Click `Generate`.
+5. Wait for the Hugging Face Space queue.
+6. Review and download the generated output video.
+
+This calls public Hugging Face Spaces through `gradio_client`. Free Spaces can be queued, asleep, rate-limited, or temporarily unavailable. If automated generation fails, use `Backend = external_ai`.
+
+For `video_to_video`, VCME first tries the VACE Fast Space. If that public Space rejects the video gallery request, VCME falls back to extracting the first frame and using Wan2.1 Fast image-to-video. This keeps the demo automated, but precise local text replacement still needs a future mask/inpainting workflow.
+
+Use `Backend = external_ai` for the manual free generation fallback:
 
 1. Choose a mode.
 2. Upload source footage if the mode needs it.

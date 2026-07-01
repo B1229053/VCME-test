@@ -51,13 +51,16 @@ VACE proposes a unified way to represent different video creation and editing ta
 
 ### Milestone 2: Real Generation
 
-- Use a free external Wan/VACE Hugging Face Space for real generation.
+- Use a free Wan/VACE Hugging Face Space for real generation.
+- Call Hugging Face Spaces automatically through `gradio_client` where possible.
 - Display the VCU-lite request in a copy-friendly format.
 - Provide generator links from inside the app.
 - Import the externally generated MP4 back into VCME.
 - Save the complete job record with prompt, input, selected generator, and output path.
 
-Status: implemented as the `external_ai` backend workflow.
+Status: implemented as the automated `hf_space` workflow, with `external_ai` retained as a manual fallback.
+
+Implementation note: video-to-video attempts the VACE Fast Space first, then falls back to first-frame image-to-video through Wan2.1 Fast if the public VACE Space rejects video gallery input.
 
 ### Milestone 3: Masked Editing
 
@@ -71,6 +74,7 @@ Status: implemented as the `external_ai` backend workflow.
 - Free hosted video generation Spaces can be slow, queued, temporarily paused, or unavailable.
 - Masked editing is more difficult than full-frame style transfer.
 - The local `demo_video` backend is not real AI generation and must be described as a presentation fallback.
+- Precise local edits, such as changing only one printed character on a shirt, may require a future mask/inpainting workflow.
 
 ## Demo Success Criteria
 
