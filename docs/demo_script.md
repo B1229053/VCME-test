@@ -21,9 +21,17 @@ M = null in the first demo
 ```
 
 7. Show before and after media.
-8. Explain that future work adds mask-based local editing and a VACE/Wan backend.
+8. Explain that the local demo backend creates an MP4 to validate the workflow.
+9. Explain that the same VCU-lite request can be routed to Replicate, VACE, or Wan for real generation.
 
 ## Presentation Summary
 
 This project builds a short-video editing tool inspired by VACE. Instead of hard-coding each editing task separately, the system converts user operations into a unified VCU-lite format. This makes the frontend independent from the generation model and allows future backends such as VACE, Wan, or hosted video generation APIs.
 
+## Honest Demo Wording
+
+Use this wording if showing the local backend:
+
+```text
+This is the local demo backend. It creates a real MP4 so we can demonstrate the full editing workflow and VCU-lite data structure. The generation backend is replaceable; the next step is to connect the same request format to VACE or a hosted video model.
+```

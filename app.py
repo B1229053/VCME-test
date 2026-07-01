@@ -30,12 +30,20 @@ with st.sidebar:
         ("video_to_video", "image_to_video", "text_to_video"),
         index=0,
     )
+    backend_options = ("demo_video", "mock", "replicate")
+    default_backend = os.getenv("VCME_DEFAULT_BACKEND", "demo_video")
     backend_name = st.selectbox(
         "Backend",
-        ("mock", "replicate"),
-        index=0 if os.getenv("VCME_DEFAULT_BACKEND", "mock") == "mock" else 1,
+        backend_options,
+        index=backend_options.index(default_backend) if default_backend in backend_options else 0,
     )
     st.divider()
+    if backend_name == "demo_video":
+        st.caption("Demo backend creates a real MP4 locally for presentation flow.")
+    elif backend_name == "mock":
+        st.caption("Mock backend only tests the app flow. It does not generate video.")
+    else:
+        st.caption("Replicate backend needs REPLICATE_API_TOKEN and model settings in .env.")
     st.caption("Mask support is reserved for the next milestone.")
 
 uploaded_file = None
@@ -107,6 +115,12 @@ if generate:
         output_path = Path(result.output)
         if output_path.suffix.lower() in {".mp4", ".mov", ".webm", ".mkv"}:
             output_placeholder.video(str(output_path))
+            st.download_button(
+                "Download output video",
+                data=output_path.read_bytes(),
+                file_name=output_path.name,
+                mime="video/mp4",
+            )
         elif output_path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
             output_placeholder.image(str(output_path))
         else:
@@ -114,5 +128,8 @@ if generate:
     else:
         output_placeholder.warning("No output media was produced.")
 
-    st.success(f"Job saved: {result.task_id}")
+    if result.status == "completed":
+        st.success(f"Job saved: {result.task_id}")
+    else:
+        st.error(result.error or "Generation failed.")
     st.code(str(result.job_record_path), language="text")

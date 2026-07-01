@@ -20,8 +20,9 @@ The first implementation focuses on a reliable demo workflow: upload media, writ
 - Image/video upload
 - `text_to_video`, `image_to_video`, and `video_to_video` modes
 - VCU-lite JSON preview and job records
-- Mock backend for local UI testing
-- Replicate backend skeleton for real video generation
+- Local demo backend that creates a real MP4 for presentation flow
+- Mock backend for app-flow testing
+- Configurable Replicate backend for real video generation
 
 ## Quick Start
 
@@ -47,9 +48,16 @@ Copy `.env.example` to `.env` and add a Replicate API token:
 ```text
 REPLICATE_API_TOKEN=your_token_here
 VCME_DEFAULT_BACKEND=replicate
+REPLICATE_MODEL=owner/model-or-owner/model:version
+REPLICATE_PROMPT_FIELD=prompt
+REPLICATE_VIDEO_FIELD=video
+REPLICATE_IMAGE_FIELD=image
+REPLICATE_EXTRA_INPUT_JSON={}
 ```
 
 The Replicate backend is intentionally isolated in `vcme/backends/replicate_backend.py` so the model can be swapped without changing the UI or VCU format.
+
+The local `demo_video` backend creates a real MP4 without a cloud API. Use it to rehearse the presentation and explain the VCU-lite flow, then switch to `replicate` when the model and token are ready.
 
 ## Demo Goal
 

@@ -9,6 +9,9 @@ dependencies = [
   "python-dotenv>=1.0.1",
   "pydantic>=2.7.0",
   "requests>=2.32.0",
+  "imageio>=2.36.0",
+  "imageio-ffmpeg>=0.5.1",
+  "replicate>=1.0.7",
 ]
 
 [tool.uv]

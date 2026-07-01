@@ -35,8 +35,9 @@ VACE proposes a unified way to represent different video creation and editing ta
 - UI: Streamlit
 - Language: Python
 - Job format: Pydantic models
+- Presentation backend: local `demo_video` backend that creates MP4 files
 - Local test backend: mock backend
-- Future real backend: Replicate or cloud-hosted VACE/Wan adapter
+- Real backend: Replicate or cloud-hosted VACE/Wan adapter
 
 ## Milestones
 
@@ -71,4 +72,3 @@ VACE proposes a unified way to represent different video creation and editing ta
 - The app shows the VCU-lite representation.
 - The app saves an output and a job record.
 - The presentation can explain how this can later connect to VACE.
-
