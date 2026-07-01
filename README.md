@@ -23,6 +23,9 @@ The first implementation focuses on a reliable demo workflow: upload media, writ
 - Local demo backend that creates a real MP4 for presentation flow
 - Mock backend for app-flow testing
 - Configurable Replicate backend for real video generation
+- Planned external AI workflow using free Hugging Face Wan/VACE Spaces
+
+See [docs/decision_log.md](docs/decision_log.md) for the current demo strategy and backend decision record.
 
 ## Quick Start
 

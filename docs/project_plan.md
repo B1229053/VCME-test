@@ -37,7 +37,8 @@ VACE proposes a unified way to represent different video creation and editing ta
 - Job format: Pydantic models
 - Presentation backend: local `demo_video` backend that creates MP4 files
 - Local test backend: mock backend
-- Real backend: Replicate or cloud-hosted VACE/Wan adapter
+- First real AI generation path: free Hugging Face Wan/VACE Spaces
+- Future direct backend: Replicate or cloud-hosted VACE/Wan adapter
 
 ## Milestones
 
@@ -50,9 +51,11 @@ VACE proposes a unified way to represent different video creation and editing ta
 
 ### Milestone 2: Real Generation
 
-- Choose a cloud video generation model
-- Add API token through `.env`
-- Download generated mp4 to `data/outputs`
+- Use a free external Wan/VACE Hugging Face Space for real generation.
+- Display the VCU-lite request in a copy-friendly format.
+- Provide generator links from inside the app.
+- Import the externally generated MP4 back into VCME.
+- Save the complete job record with prompt, input, selected generator, and output path.
 
 ### Milestone 3: Masked Editing
 
@@ -63,8 +66,9 @@ VACE proposes a unified way to represent different video creation and editing ta
 ## Risks
 
 - Local machine does not have NVIDIA CUDA, so heavy video models should run in the cloud.
-- Video generation APIs can be slow or unstable.
+- Free hosted video generation Spaces can be slow, queued, temporarily paused, or unavailable.
 - Masked editing is more difficult than full-frame style transfer.
+- The local `demo_video` backend is not real AI generation and must be described as a presentation fallback.
 
 ## Demo Success Criteria
 
