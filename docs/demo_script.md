@@ -33,6 +33,18 @@ M = null in the first demo
 5. Upload the generated MP4 back into VCME.
 6. Show before/after media and the saved job record.
 
+## App Steps For The Main Path
+
+1. Select `Backend = external_ai`.
+2. Select the editing mode.
+3. Upload input media when using image-to-video or video-to-video.
+4. Enter the prompt.
+5. Click `Prepare external AI request`.
+6. Open the recommended Hugging Face Space.
+7. Generate and download the MP4.
+8. Return to VCME-test and upload the generated MP4.
+9. Click `Import generated output`.
+
 ## Presentation Summary
 
 This project builds a short-video editing tool inspired by VACE. Instead of hard-coding each editing task separately, the system converts user operations into a unified VCU-lite format. This makes the frontend independent from the generation model and allows future backends such as VACE, Wan, or hosted video generation APIs.

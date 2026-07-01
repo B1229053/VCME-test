@@ -69,5 +69,21 @@ For the first school demo, the target flow is:
 1. Upload a 3-5 second clip or one image.
 2. Enter an edit prompt.
 3. Show the generated VCU-lite JSON.
-4. Generate an output.
-5. Show before/after media and save the job record.
+4. Use a recommended free Hugging Face Wan/VACE Space to generate an MP4.
+5. Import the generated MP4 back into VCME.
+6. Show before/after media and save the job record.
+
+## External AI Workflow
+
+Use `Backend = external_ai` for the main real-generation path:
+
+1. Choose a mode.
+2. Upload source footage if the mode needs it.
+3. Write the prompt.
+4. Click `Prepare external AI request`.
+5. Copy the prompt and open one of the recommended Hugging Face links.
+6. Generate and download an MP4 from the external Space.
+7. Upload that MP4 into VCME using `Upload the AI-generated MP4 from Hugging Face`.
+8. Click `Import generated output`.
+
+This keeps the project free while still producing real AI-generated video.

@@ -53,12 +53,12 @@ The `demo_video` backend is useful for rehearsing the UI and showing the VCU-lit
 
 ### Next Implementation Tasks
 
-1. Add an `external_ai` workflow in the Streamlit app.
-2. Let the app display the VCU-lite request in a copy-friendly format.
-3. Show recommended free Hugging Face generator links based on the selected mode.
-4. Let the user upload the externally generated MP4 result.
-5. Save a completed job record that links the original input, prompt, VCU JSON, external generator, and imported output video.
-6. Keep `demo_video` as a fallback for presentation rehearsal.
+1. Add an `external_ai` workflow in the Streamlit app. Done.
+2. Let the app display the VCU-lite request in a copy-friendly format. Done.
+3. Show recommended free Hugging Face generator links based on the selected mode. Done.
+4. Let the user upload the externally generated MP4 result. Done.
+5. Save a completed job record that links the original input, prompt, VCU JSON, external generator, and imported output video. Done.
+6. Keep `demo_video` as a fallback for presentation rehearsal. Done.
 
 ### Demo Wording
 

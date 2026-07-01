@@ -35,6 +35,7 @@ class VCUResult(VCURequest):
     status: JobStatus = "queued"
     output: str | None = None
     error: str | None = None
+    external_generator: str | None = None
+    external_generator_url: str | None = None
     job_record_path: str | None = None
     completed_at: datetime | None = None
-

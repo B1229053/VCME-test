@@ -57,6 +57,8 @@ VACE proposes a unified way to represent different video creation and editing ta
 - Import the externally generated MP4 back into VCME.
 - Save the complete job record with prompt, input, selected generator, and output path.
 
+Status: implemented as the `external_ai` backend workflow.
+
 ### Milestone 3: Masked Editing
 
 - Add mask upload
