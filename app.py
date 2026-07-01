@@ -213,10 +213,16 @@ with left:
 with right:
     st.subheader("Output")
     output_placeholder = st.empty()
-
-if "external_request" in st.session_state and backend_name == "external_ai":
-    pending_request = VCURequest.model_validate(st.session_state["external_request"])
-    render_external_workflow(pending_request, output_placeholder)
+    if backend_name == "external_ai":
+        if "external_request" in st.session_state:
+            pending_request = VCURequest.model_validate(st.session_state["external_request"])
+            render_external_workflow(pending_request, output_placeholder)
+        else:
+            st.info(
+                "External AI mode does not generate inside VCME. "
+                "Click Prepare external AI request, then use a free Hugging Face Wan/VACE Space "
+                "and import the generated MP4 here."
+            )
 
 if generate:
     if mode != "text_to_video" and uploaded_file is None:

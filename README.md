@@ -87,3 +87,5 @@ Use `Backend = external_ai` for the main real-generation path:
 8. Click `Import generated output`.
 
 This keeps the project free while still producing real AI-generated video.
+
+`external_ai` is not an internal model runner. It prepares the structured request and imports the generated result after a free external Wan/VACE Space creates the MP4.
