@@ -68,6 +68,8 @@ Implementation note: video-to-video attempts the VACE Fast Space first, then fal
 - Store mask in VCU JSON
 - Route masked jobs to a backend that supports inpainting or masked video editing
 
+Status: mask upload, preview, and VCU JSON storage are implemented. True masked generation is still future work because the current free Hugging Face Spaces do not reliably support video mask inpainting.
+
 ## Risks
 
 - Local machine does not have NVIDIA CUDA, so heavy video models should run in the cloud.

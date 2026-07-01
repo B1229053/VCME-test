@@ -38,6 +38,15 @@ If the free Space is queued, asleep, or rate-limited, switch to `Backend = exter
 
 For video-to-video, explain that VCME attempts VACE first and can fall back to first-frame image-to-video if the free public VACE Space fails.
 
+## Mask Demo Flow
+
+1. Select a video or image mode.
+2. Enable `遮罩 M`.
+3. Upload a mask image or mask video.
+4. Explain the rule: white means edit, black means preserve.
+5. Show that the VCU-lite JSON now contains `mask`.
+6. Explain that true mask-based generation is the next backend milestone.
+
 ## App Steps For The Main Path
 
 1. Select `Backend = hf_space`.

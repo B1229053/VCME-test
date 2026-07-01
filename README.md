@@ -18,6 +18,7 @@ The first implementation focuses on a reliable demo workflow: upload media, writ
 
 - Streamlit demo app
 - Image/video upload
+- Optional mask upload for VCU-lite `M`
 - `text_to_video`, `image_to_video`, and `video_to_video` modes
 - VCU-lite JSON preview and job records
 - Local demo backend that creates a real MP4 for presentation flow
@@ -88,6 +89,15 @@ Use `Backend = hf_space` for the automated free generation path:
 This calls public Hugging Face Spaces through `gradio_client`. Free Spaces can be queued, asleep, rate-limited, or temporarily unavailable. If automated generation fails, use `Backend = external_ai`.
 
 For `video_to_video`, VCME first tries the VACE Fast Space. If that public Space rejects the video gallery request, VCME falls back to extracting the first frame and using Wan2.1 Fast image-to-video. This keeps the demo automated, but precise local text replacement still needs a future mask/inpainting workflow.
+
+## Mask Workflow
+
+VCME now supports optional mask input:
+
+- white area: edit/regenerate
+- black area: preserve
+
+The mask is saved into the VCU-lite request as `M`. Current free Hugging Face Spaces do not reliably accept masks for precise video inpainting, so the first mask milestone records and previews the mask instead of guaranteeing masked generation. This prepares the project for a future mask/inpainting backend.
 
 Use `Backend = external_ai` for the manual free generation fallback:
 

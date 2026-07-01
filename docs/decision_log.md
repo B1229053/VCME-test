@@ -19,6 +19,10 @@ The first automated integration will call free hosted Hugging Face Spaces throug
 
 For video-to-video, the app first attempts the VACE Fast Space. During implementation, that Space accepted API calls but raised an upstream app exception for video gallery input, so VCME now falls back to extracting the first frame and calling Wan2.1 Fast image-to-video. This is good enough for an automated AI video generation demo, but it is not a guaranteed precise local-edit method.
 
+### Mask Decision
+
+VCME now accepts optional mask files and stores them as `M` in VCU-lite. This lets the project demonstrate the correct data structure for local editing, even though the current free Hugging Face backends do not reliably perform true video mask inpainting. A future backend should consume this mask directly.
+
 ### Main Path
 
 Use free Hugging Face Spaces related to Wan/VACE:
